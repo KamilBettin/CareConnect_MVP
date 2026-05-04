@@ -1,167 +1,215 @@
-# CareConnect-MVP
+# CareConnect – Homecare Appointment Management System
 
-**Project by Group HKR**
+CareConnect is a full-stack MVP for managing homecare appointments between clients, caregivers and administrators.
 
-**Group Members**
+The application includes a React frontend, an ASP.NET Core 8 Web API backend and a SQLite database using Entity Framework Core. It supports role-based login, user management, appointment management, caregiver availability and basic messaging functionality.
 
-- Kamil Bettin – Studentnr: 385477, Candidatenr: 131
-- Rena Samantha Record – Studentnr: 385324, Candidatenr:273
-- Hristo Kyosev – Studentnr: 385384, Candidatenr: 223
+## My Role
 
----
+This was a group project where I mainly worked on the frontend structure, landing page, admin panel and authentication flow.
 
-## Description
+My main contributions included:
 
-CareConnect is a homecare appointment management system MVP built with **.NET Core 8 API** and **React**.  
-This repository contains the full-stack development of the application, including both backend and frontend components.
+- Building the main landing page
+- Implementing the login page and login flow
+- Handling authentication state with localStorage
+- Implementing role-based navigation after login
+- Connecting the frontend to the ASP.NET Core API using Axios
+- Working on admin functionality such as user listing, registration, profile editing and user deletion
+- Improving the structure of frontend services and API calls
 
----
+## Project Overview
 
-## Tech Stack Versions
+CareConnect is designed as a homecare appointment management system where different user roles have access to different parts of the application.
 
-To check the tech stack versions used in this project, run:
+The system includes three main roles:
 
-```
-node show-versions.js
-```
+- Admin
+- Client
+- Caregiver
 
-````
+After logging in, users are redirected to the correct dashboard based on their role.
 
-- **Backend**
-  - ASP.NET Core: net8.0
-  - Entity Framework Core:
-    - Microsoft.EntityFrameworkCore: 8.0.10
-    - Microsoft.EntityFrameworkCore.Sqlite: 8.0.10
-    - Microsoft.EntityFrameworkCore.Tools: 8.0.10
-- **Frontend**
-  - React: 18.2.0
-  - React DOM: 18.2.0
-  - Vite: 5.4.0
-- **Runtime**
-  - Node.js: v22.19.0
-- **Database**
-  - SQLite (via EF Core provider)
+## Features
 
----
+- Role-based login
+- Token-based authentication
+- Admin dashboard
+- User registration
+- User list management
+- User profile editing
+- User deletion
+- Client dashboard
+- Caregiver dashboard
+- Appointment management
+- Caregiver availability management
+- Messaging functionality
+- Database seeding with demo users
+- Full-stack frontend/backend integration
 
-## Database Seeding
+## Technologies Used
 
-You **do not need** to run dotnet ef database update manually.
-The backend automatically applies migrations and seeds demo data at startup via:
+### Frontend
 
-```csharp
-context.Database.Migrate();
-DbInitializer.Initialize(context);
-```
+- React
+- TypeScript
+- Vite
+- Axios
+- React Router
+- Bootstrap
+- Bootstrap Icons
+- React Hook Form
+- Yup
+- React Toastify
 
-For testing purposes, the application seeds **3 users** by default:
+### Backend
 
-| Role      | Email                    | Password         |
-| --------- | ------------------------ | ---------------- |
-| Admin     | admin@careconnect.no     | AdminPass123     |
-| Client    | client@careconnect.no    | ClientPass123    |
+- ASP.NET Core 8
+- Entity Framework Core
+- SQLite
+- C#
+- REST API
+
+### Tools
+
+- Git
+- Visual Studio Code
+- Node.js
+- npm
+- PowerShell
+
+## Authentication Flow
+
+The login flow sends user credentials to the backend API.  
+When login succeeds, the frontend stores the returned user and token in localStorage, updates the application user state and redirects the user based on role.
+
+Role-based redirects:
+
+| Role | Redirect |
+|---|---|
+| Admin | `/admin` |
+| Client | `/client` |
+| Caregiver | `/caregiver/dashboard` |
+
+## Demo Users
+
+The application seeds demo users on startup.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@careconnect.no | AdminPass123 |
+| Client | client@careconnect.no | ClientPass123 |
 | Caregiver | caregiver@careconnect.no | CaregiverPass123 |
 
----
+## Project Structure
 
-## Running the Application
+```text
+CareConnect_MVP/
+├── api/
+│   ├── Controllers/
+│   ├── DAL/
+│   ├── DTOs/
+│   ├── Data/
+│   ├── Extensions/
+│   ├── Migrations/
+│   ├── Models/
+│   ├── Validation/
+│   └── Program.cs
+│
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── api/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── App.tsx
+│       └── main.tsx
+│
+├── CareConnect-MVP.sln
+├── start-dev.ps1
+├── show-versions.js
+└── README.md
+```
 
-### 1. Unpack the Project
+## Installation
 
-- Download and unzip the archive into a working folder (e.g. C:\Users\hrist\CareConnect-MVP).
-- Open the project in **Visual Studio Code** (or your preferred IDE).
+Clone the repository:
 
----
+```bash
+git clone https://github.com/KamilBettin/CareConnect_MVP.git
+cd CareConnect_MVP
+```
 
-### 2. Restore Backend Dependencies /Optional dotnet run does this but just in case.../
+## Backend Setup
 
-Navigate to the api folder and restore NuGet packages:
+Navigate to the backend folder:
 
-```powershell
+```bash
 cd api
 dotnet restore
+dotnet run
 ```
 
----
+The backend will start locally and expose the API used by the frontend.
 
-### 3. Install Frontend Dependencies
+## Frontend Setup
 
-Navigate to the frontend folder and install Node.js packages:
+Open a new terminal and navigate to the frontend folder:
 
-```powershell
+```bash
 cd frontend
 npm install
+npm run dev
 ```
 
-This installs all required packages (including **Vite**) listed in package.json.
+The frontend will usually run on:
 
----
-
-### 4. Execution Policy for PowerShell Scripts
-
-If you want to use the start-dev.ps1 script, open PowerShell **as Administrator** and temporarily relax the execution policy:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```text
+http://localhost:5173
 ```
 
-This allows unsigned scripts (like start-dev.ps1) to run in the current session.
+## Running With Script
 
----
-
-### 5. Start the Project
-
-#### Option A: Using the Script
-
-From the repo root, run:
+From the repository root, you can also run:
 
 ```powershell
 .\start-dev.ps1
 ```
 
-This script launches two processes:
+This starts both the backend and frontend development servers.
 
-- **Backend:**
-  ```powershell
-  cd api
-  dotnet run
-  ```
-- **Frontend:**
-  ```powershell
-  cd frontend
-  npm run dev
-  ```
+## Database
 
-#### Option B: Manual Startup
+The backend uses SQLite with Entity Framework Core.
 
-Open two terminals and run:
+The database is automatically migrated and seeded at startup, so manual database setup is not required for normal development.
 
-**Terminal 1 (backend):**
+## API Integration
 
-```powershell
-cd api
-dotnet run
-```
+The frontend communicates with the backend through a shared Axios client.  
+The client attaches the Bearer token to authenticated requests and handles expired or invalid sessions.
 
-**Terminal 2 (frontend):**
+## Future Improvements
 
-```powershell
-cd frontend
-npm run dev
-```
+Possible improvements:
 
----
+- Improve UI consistency across all dashboards
+- Add stronger form validation
+- Add automated tests for login and admin functionality
+- Improve error messages for failed API requests
+- Add better loading states
+- Add deployment configuration
+- Improve accessibility
+- Add refresh-token based authentication
 
-### 6. Access the Application
+## Authors
 
-- **End‑users:**
-  Open the frontend in your browser at http://localhost:5173 or whatever number you see in the terminal
-  This is the main interface of CareConnect.
+Group HKR
 
-- **Developers:**
-  The backend API also runs locally (e.g. http://localhost:7264) and is consumed by the frontend.
-  You don’t need to open it manually, but it must be running for the frontend to function.
+- Kamil Bettin
+- Rena Samantha Record
+- Hristo Kyosev
 
----
-
-````
+Kamil Bettin main responsibility: landing page, admin panel, authentication flow and frontend/API integration.
