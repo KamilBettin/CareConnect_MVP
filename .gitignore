@@ -1,0 +1,46 @@
+# .NET Core / ASP.NET
+bin/
+obj/
+*.user
+*.suo
+*.db
+*.sqlite
+*.pdb
+*.log
+*.vs/
+.vscode/
+*.swp
+*.DS_Store
+
+# Entity Framework
+#Migrations/
+
+# ASP.NET secrets
+secrets.json
+*.env
+
+# Node.js / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build output
+dist/
+build/
+
+# IDE-specific
+.idea/
+*.code-workspace
+
+# OS-specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+CareConnect.db-shm
+CareConnect.db-wal

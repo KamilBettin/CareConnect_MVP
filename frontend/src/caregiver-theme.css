@@ -1,0 +1,348 @@
+/* === Caregiver Theme (Logo-Aligned) === */
+
+/* =========================
+   Color Palette Reference
+   =========================
+   Primary Blue:   #184795
+   Secondary Blue: #499AF2
+   Pale Sky:       #bdd0e7
+   Platinum:       #f4f7f9
+   White:          #ffffff / #fdfefe
+   Accent Gray:    #5673a9
+   Danger Red:     #C62828
+   Success Green:  #2E7D32
+   Teal:           #007B8A
+*/
+
+/* =========================
+   Typography
+   ========================= */
+.caregiver-heading {
+  color: #184795; /* Logo Deep Blue */
+  font-weight: 600;
+}
+
+.text-main {
+  color: #01060c; /* Logo Light Blue */
+}
+
+.text-muted-custom {
+  color: #01060c; /* Harmonizing gray-blue */
+}
+
+/* Stronger location/date text */
+.location-text,
+.icon-location {
+  color: #042a53; /* Deep Blue for clarity */
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.btn-primary-caregiver,
+.btn-secondary-caregiver,
+.btn-accent-caregiver,
+.btn-danger-caregiver {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  letter-spacing: 0.5px;
+  text-transform: none;
+  border: none;
+  color: #ffffff; /* unified white text */
+}
+
+/* Primary: Logo Deep Blue */
+.btn-primary-caregiver {
+  background-color: #184795;
+}
+.btn-primary-caregiver:hover {
+  background-color: #123366; /* darker shade */
+  transform: scale(1.05);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+/* Secondary: Logo Light Blue */
+.btn-secondary-caregiver {
+  background-color: #499AF2;
+}
+.btn-secondary-caregiver:hover {
+  background-color: #357ED1; /* darker shade */
+  transform: scale(1.05);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+/* Accent: Harmonizing Gray-Blue */
+.btn-accent-caregiver {
+  background-color: #5673a9;
+}
+.btn-accent-caregiver:hover {
+  background-color: #4067a6;
+  transform: scale(1.05);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+/* Danger: Red */
+.btn-danger-caregiver {
+  background-color: #C62828;
+}
+.btn-danger-caregiver:hover {
+  background-color: #B71C1C;
+  transform: scale(1.05);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+/* === Custom Edit/Delete Button Sizes === */
+.btn-edit-caregiver {
+  padding: 1rem 2rem;   /* larger padding */
+  font-size: 1.1rem;    /* slightly larger text */
+  font-weight: 700;
+}
+
+.btn-delete-caregiver {
+  padding: 0.6rem 1.2rem; /* smaller padding */
+  font-size: 0.9rem;      /* smaller text */
+  font-weight: 600;
+}
+
+/* =========================
+   Status Badges
+   ========================= */
+
+/* Upcoming Appointments: distinct deep blue */
+.badge-status-appointment-upcoming {
+  background-color: #184795; /* Deep Logo Blue */
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Upcoming Availability: distinct green */
+.badge-status-availability-upcoming {
+  background-color: #2E7D32; /* Success Green */
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Generic Upcoming (fallback for other cases) */
+.badge-status-upcoming {
+  background-color: #007B8A; /* Teal */
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Past entries (appointments or availability) */
+.badge-status-past {
+  background-color: #C62828; /* Danger Red */
+  color: #fff;
+  font-weight: 600;
+}
+
+
+/* =========================
+   Toast Notifications
+   ========================= */
+.toast-caregiver-success {
+  background-color: #184795 !important;
+  color: #fdfefe !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.toast-caregiver-success .Toastify__progress-bar {
+  background: #499AF2;
+}
+
+.toast-caregiver-warning {
+  background-color: #5673a9 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.toast-caregiver-warning .Toastify__progress-bar {
+  background: #bdd0e7;
+}
+
+.toast-caregiver-error {
+  background-color: #C62828 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.toast-caregiver-error .Toastify__progress-bar {
+  background: #499AF2;
+}
+
+/* =========================
+   Navbar
+   ========================= */
+.navbar-caregiver {
+  background-color: #ffffff;
+  border-bottom: 2px solid #184795;
+  padding: 0.75rem 1rem;
+}
+
+.navbar-logo {
+  height: 40px;
+}
+
+/* Caregiver nav links */
+.nav-link-caregiver {
+  color: #184795 !important;
+  font-weight: 600;
+  margin: 0 1.5rem;        /* wider spacing */
+  font-size: 1.15rem;      /* bigger text */
+  padding: 0.6rem 0.8rem;  /* more clickable area */
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-link-caregiver:hover {
+  color: #499AF2 !important;
+  transform: scale(1.05);  /* subtle hover emphasis */
+}
+
+/* Active link highlight */
+.nav-link-caregiver.active {
+  color: #499AF2 !important;   /* highlight color */
+  font-weight: 700;
+  border-bottom: 3px solid #499AF2; /* underline effect */
+}
+
+/* Logout link styled as destructive */
+.nav-link-logout {
+  color: #C62828 !important; /* Danger Red */
+  font-weight: 700;
+}
+
+.nav-link-logout:hover {
+  color: #B71C1C !important;
+  transform: scale(1.05); 
+}
+
+/* Prevent underline on active logout (since it's an action, not a page) */
+.nav-link-logout.active {
+  border-bottom: none;
+}
+
+
+/* =========================
+   Cards
+   ========================= */
+.card-caregiver {
+  background-color: #f4f7f9;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* =========================
+   Tables
+   ========================= */
+.table-caregiver {
+  border: 1px solid #bdd0e7;
+  width: 100%;
+}
+
+.table-caregiver thead {
+  background-color: #bdd0e7;
+  color: #184795;
+  font-weight: 600;
+}
+
+.table-caregiver td {
+  color: #042a53;
+  font-weight: 500;
+}
+
+/* =========================
+   Dark Mode Variant
+   ========================= */
+body.dark {
+  background-color: #184795;
+  color: #fdfefe;
+}
+
+body.dark .card-caregiver {
+  background-color: #499AF2;
+  color: #fdfefe;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+body.dark .caregiver-heading {
+  color: #bdd0e7;
+}
+
+body.dark .text-main {
+  color: #fdfefe;
+}
+
+body.dark .text-muted-custom {
+  color: #bdd0e7;
+}
+
+body.dark .btn-primary-caregiver {
+  background-color: #499AF2;
+  color: #ffffff;
+}
+body.dark .btn-primary-caregiver:hover {
+  background-color: #357ED1;
+}
+
+body.dark .btn-secondary-caregiver {
+  background-color: #184795;
+  color: #fdfefe;
+}
+body.dark .btn-secondary-caregiver:hover {
+  background-color: #123366;
+}
+
+body.dark .btn-accent-caregiver {
+  background-color: #5673a9;
+  color: #ffffff;
+}
+body.dark .btn-accent-caregiver:hover {
+  background-color: #4067a6;
+}
+
+body.dark .btn-danger-caregiver {
+  background-color: #C62828;
+  color: #ffffff;
+}
+body.dark .btn-danger-caregiver:hover {
+  background-color: #B71C1C;
+}
+
+/* Dark mode overrides for custom sizes */
+body.dark .btn-edit-caregiver {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+body.dark .btn-delete-caregiver {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+}
+
+body.dark .navbar-caregiver {
+  background-color: #184795;
+  border-bottom: 2px solid #499AF2;
+}
+
+body.dark .nav-link-caregiver {
+  color: #fdfefe !important;
+}
+body.dark .nav-link-caregiver:hover {
+  color: #bdd0e7 !important;
+}
