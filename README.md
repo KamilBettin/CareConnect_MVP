@@ -209,5 +209,3 @@ Possible improvements:
 This was a group project developed by Kamil Bettin, Rena Samantha Record and Hristo Kyosev.
 
 My main responsibility was the landing page, admin panel, authentication flow and frontend/API integration.
-
-Kamil Bettin main responsibility: landing page, admin panel, authentication flow and frontend/API integration.
